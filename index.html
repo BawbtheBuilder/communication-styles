@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication Styles Self-Assessment | Montclair State University</title>
+<style>
+:root {
+  --msu-red: #d1190d;
+  --msu-black: #333333;
+  --white: #ffffff;
+  --paper: #f7f7f5;
+  --border: #d8d8d8;
+  --muted: #666666;
+  --focus: #111111;
+  --accent-blue: #007FAE;
+  --accent-yellow: #EFB111;
+  --accent-green: #6BA43A;
+  --accent-orange: #E87D1E;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--msu-black);
+  line-height: 1.5;
+}
+header {
+  background: linear-gradient(135deg, var(--msu-red), #9c120b);
+  color: var(--white);
+  padding: 36px 18px;
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+.brand-pill {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .03em;
+  margin-bottom: 14px;
+}
+h1 { margin: 0; font-size: clamp(30px, 5vw, 54px); line-height: 1.04; }
+.subtitle { max-width: 820px; margin: 16px 0 0; font-size: 18px; color: rgba(255,255,255,.93); }
+main { padding: 22px 18px 46px; }
+.notice {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 7px solid var(--msu-red);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255,255,255,.97);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+}
+.control-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.progress-wrap { flex: 1 1 360px; }
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.progress-bg {
+  height: 13px;
+  background: #eeeeee;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--msu-red);
+  transition: width .25s ease;
+}
+.button-row { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn-primary { background: var(--msu-red); color: white; }
+.btn-primary:disabled { background: #9b9b9b; cursor: not-allowed; }
+.btn-secondary { background: #efefef; color: var(--msu-black); border: 1px solid var(--border); }
+.btn-dark { background: var(--msu-black); color: white; }
+.score-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.score-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
+.score-card b { display: block; font-size: 16px; }
+.score-card small { color: var(--muted); }
+.question {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.04);
+}
+.question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 900;
+  color: var(--msu-black);
+}
+.done { color: var(--accent-green); display:none; }
+.question.answered .done { display:inline; }
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.option {
+  display: block;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  cursor: pointer;
+  min-height: 102px;
+  transition: transform .1s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.option:hover {
+  transform: translateY(-1px);
+  border-color: #adadad;
+  box-shadow: 0 8px 18px rgba(0,0,0,.08);
+}
+.option input { position: absolute; opacity: 0; pointer-events: none; }
+.option.selected {
+  border-color: var(--msu-red);
+  background: #fff4f3;
+  box-shadow: 0 8px 18px rgba(209,25,13,.12);
+}
+.num {
+  display: inline-block;
+  background: #eeeeee;
+  color: var(--msu-black);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.option.selected .num { background: var(--msu-red); color: white; }
+.results {
+  margin-top: 30px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.1);
+  display:none;
+}
+.results.visible { display:block; }
+.results h2 { margin: 0 0 6px; font-size: 32px; }
+.results-grid {
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.result-score {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+.bar-bg { height: 12px; background: #ededed; border-radius: 999px; overflow:hidden; margin-top: 8px; }
+.bar { height:100%; border-radius:999px; width:0%; }
+.style-detail {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 16px;
+}
+.style-detail h3 { margin: 0 0 5px; font-size: 24px; }
+.detail-grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.detail-box {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+.detail-box h4 { margin:0 0 5px; }
+ul { margin: 8px 0 0; padding-left: 22px; }
+.error {
+  display:none;
+  margin: 16px 0;
+  border: 1px solid #f0c36a;
+  background: #fff8e1;
+  border-radius: 16px;
+  padding: 14px;
+  font-weight: 700;
+}
+.error.visible { display:block; }
+footer {
+  background: var(--msu-black);
+  color:white;
+  padding: 24px 18px;
+  font-size: 14px;
+}
+@media (max-width: 820px) {
+  .score-preview, .results-grid, .detail-grid { grid-template-columns: 1fr 1fr; }
+  .options { grid-template-columns: 1fr; }
+  .controls { border-radius:0; margin-left:-18px; margin-right:-18px; }
+}
+@media (max-width: 520px) {
+  .score-preview, .results-grid, .detail-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  header, .controls, .notice, .questions, footer, .no-print { display:none !important; }
+  body { background:white; }
+  main { padding:0; }
+  .results { display:block !important; box-shadow:none; border:0; }
+  .wrap { max-width: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand-pill">Montclair State University</div>
+    <h1>Communication Styles Self-Assessment</h1>
+    <p class="subtitle">Choose the statement in each pair that is most typical of you. There are no wrong answers. When all 40 choices are complete, your communication style profile will calculate automatically.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="notice">
+      <strong>Instructions:</strong> Select one statement from each pair. Your total across the four styles should equal 40 because there are 40 choices. The highest score is your primary style; close scores show your blend.
+    </section>
+
+    <section class="controls no-print">
+      <div class="control-row">
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="answeredText">0 of 40 answered</span><span id="percentText">0%</span></div>
+          <div class="progress-bg"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+        <div class="button-row">
+          <button class="btn-secondary" id="resetBtn">Reset</button>
+          <button class="btn-primary" id="viewBtn" disabled>View Results</button>
+          <button class="btn-dark" id="printBtn">Print / Save PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="score-preview" id="scorePreview"></section>
+
+    <div class="error" id="errorBox">Please answer all 40 pairs before viewing the full result.</div>
+
+    <section class="questions" id="questions"></section>
+
+    <section class="results" id="results">
+      <h2>Your Communication Style Profile</h2>
+      <p id="summaryText"></p>
+      <div class="results-grid" id="resultsGrid"></div>
+      <div id="primaryDetails"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Based on the Communication Styles self-assessment framework. This tool is for reflection, learning, and discussion rather than diagnosis.</div>
+</footer>
+
+<script>
+const pairs = [[1, "I like action.", 2, "I deal with problems in a systematic way."], [3, "I believe that teams are more effective than individuals.", 4, "I enjoy innovation very much."], [5, "I am more interested in the future than in the past.", 6, "I enjoy working with people."], [7, "I like to attend well-organized group meetings.", 8, "Deadlines are important for me."], [9, "I cannot stand procrastination.", 10, "I believe that new ideas have to be tested before being used."], [11, "I enjoy the stimulation of interaction with others.", 12, "I am always looking for new possibilities."], [13, "I want to set up my own objectives.", 14, "When I start something, I go through until the end."], [15, "I basically try to understand other people\u2019s emotions.", 16, "I do challenge people around me."], [17, "I look forward to receiving feedback on my performance.", 18, "I find the step-by-step approach very effective."], [19, "I think I am good at reading people.", 20, "I like creative problem solving."], [21, "I extrapolate and project all the time.", 22, "I am sensitive to others\u2019 needs."], [23, "Planning is the key to success.", 24, "I become impatient with long deliberations."], [25, "I am cool under pressure.", 26, "I value experience very much."], [27, "I listen to people.", 28, "People say that I am a fast thinker."], [29, "Cooperation is a key word for me.", 30, "I use logical methods to test alternatives."], [31, "I like to handle several projects at the same time.", 32, "I always question myself."], [33, "I learn by doing.", 34, "I believe that my head rules my heart."], [35, "I can predict how others may react to a certain action.", 36, "I do not like details."], [37, "Analysis should always precede action.", 38, "I am able to assess the climate of a group."], [39, "I have a tendency to start things and not finish them up.", 40, "I perceive myself as decisive."], [41, "I search for challenging tasks.", 42, "I rely on observation and data."], [43, "I can express my feelings openly.", 44, "I like to design new projects."], [45, "I enjoy reading very much.", 46, "I perceive myself as a facilitator."], [47, "I like to focus on one issue at a time.", 48, "I like to achieve."], [49, "I enjoy learning about others.", 50, "I like variety."], [51, "Facts speak for themselves.", 52, "I use my imagination as much as possible."], [53, "I am impatient with long, slow assignments.", 54, "My mind never stops working."], [55, "Key decisions have to be made in a cautious way.", 56, "I strongly believe that people need each other to get work done."], [57, "I usually make decisions without thinking too much.", 58, "Emotions create problems."], [59, "I like to be liked by others.", 60, "I can put two and two together very quickly."], [61, "I try out my new ideas on people.", 62, "I believe in the scientific approach."], [63, "I like to get things done.", 64, "Good relationships are essential."], [65, "I am impulsive.", 66, "I accept differences in people."], [67, "Communicating with people is an end in itself.", 68, "I like to be intellectually stimulated."], [69, "I like to organize.", 70, "I usually jump from one task to another."], [71, "Talking and working with people is a creative art.", 72, "Self-actualization is a key word for me."], [73, "I enjoy playing with ideas.", 74, "I dislike wasting my time."], [75, "I enjoy doing what I am good at.", 76, "I learn by interacting with others."], [77, "I find abstractions interesting and enjoyable.", 78, "I am patient with details."], [79, "I like brief, to the point statements.", 80, "I feel confident in myself."]];
+const styleMap = {"1": [1, 8, 9, 13, 17, 24, 26, 31, 33, 40, 41, 48, 50, 53, 57, 63, 65, 70, 74, 79], "2": [2, 7, 10, 14, 18, 23, 25, 30, 34, 37, 42, 47, 51, 55, 58, 62, 66, 69, 75, 78], "3": [3, 6, 11, 15, 19, 22, 27, 29, 35, 38, 43, 46, 49, 56, 59, 64, 67, 71, 76, 80], "4": [4, 5, 12, 16, 20, 21, 28, 32, 36, 39, 44, 45, 52, 54, 60, 61, 68, 72, 73, 77]};
+const styleInfo = {"1": {"name": "Energizer", "subtitle": "Direct / Fast-Paced \u2022 Results-Oriented", "characteristics": "Pragmatic, direct, impatient, decisive, quick, energetic.", "discussion": "Results, objectives, performance, efficiency, progress, decisions, responsibility, feedback, achievements.", "priorities": "Action and accomplishment.", "time": "Right now.", "skills": "Highly productive, energetic, enthusiastic, and good at making decisions.", "watch": "May come across as impatient, insensitive, or likely to miss details.", "tips": ["Use brief, direct points.", "Focus on results first.", "Emphasize the practical value of the idea.", "Make direct eye contact and be confident.", "Use visual aids when helpful."]}, "2": {"name": "Systemizer", "subtitle": "Indirect / Slow-Paced \u2022 Results-Oriented", "characteristics": "Logical, analytical, organized, systematic, factual, cautious.", "discussion": "Facts, procedures, planning, organizing, controlling, testing, analysis, observations, proof, details.", "priorities": "Facts, order, and details.", "time": "Past, present, and future.", "skills": "Organizes information well and is less prone to mistakes.", "watch": "May come across as picky, aloof, or critical.", "tips": ["Focus on facts and data.", "Provide proof and methodology.", "Keep the discussion in logical order.", "Provide written documentation.", "Do not rush."]}, "3": {"name": "Associator", "subtitle": "Indirect / Slow-Paced \u2022 Relationship-Oriented", "characteristics": "Friendly, warm, empathetic, emotional, perceptive, sensitive, spontaneous.", "discussion": "People needs, motivation, teamwork, communication, feelings, self-development, awareness, relationships.", "priorities": "Relationships and people.", "time": "Past.", "skills": "Perceptive, friendly, and strong team players.", "watch": "May come across as unassertive, emotional, or slow.", "tips": ["Allow for personal talk and build rapport.", "Connect results to relationships and people.", "Seek their opinions and ideas.", "Discuss past results and successes."]}, "4": {"name": "Innovator", "subtitle": "Direct / Fast-Paced \u2022 Relationship-Oriented", "characteristics": "Charismatic, creative, difficult to understand, full of ideas, provocative.", "discussion": "Concepts, innovation, new methods, improvement, new ideas, opportunities, possibilities, big picture, potential.", "priorities": "Relationships and people.", "time": "Future.", "skills": "Visionary, creative, and able to see the big picture.", "watch": "May come across as difficult to understand, unrealistic, or unproductive.", "tips": ["Allow time for brainstorming.", "Talk about the big picture and what the idea could mean.", "Stress the uniqueness of an idea or topic.", "Follow up with a brief to-do list."]}};
+const styleColors = {1:"#d1190d",2:"#007FAE",3:"#6BA43A",4:"#EFB111"};
+let answers = {};
+
+const questionsEl = document.getElementById("questions");
+const scorePreviewEl = document.getElementById("scorePreview");
+const resultsEl = document.getElementById("results");
+const resultsGridEl = document.getElementById("resultsGrid");
+const primaryDetailsEl = document.getElementById("primaryDetails");
+const summaryText = document.getElementById("summaryText");
+const errorBox = document.getElementById("errorBox");
+
+function calculateScores() {
+  const scores = {1:0,2:0,3:0,4:0};
+  Object.values(answers).forEach(num => {
+    Object.keys(styleMap).forEach(style => {
+      if (styleMap[style].includes(Number(num))) scores[style]++;
+    });
+  });
+  return scores;
+}
+
+function renderQuestions() {
+  questionsEl.innerHTML = "";
+  pairs.forEach((p, index) => {
+    const selected = answers[index];
+    const q = document.createElement("article");
+    q.className = "question" + (selected ? " answered" : "");
+    q.innerHTML = `
+      <div class="question-head">
+        <span>Pair ${index + 1}</span>
+        <span class="done">Answered ✓</span>
+      </div>
+      <div class="options">
+        ${[0,2].map(offset => {
+          const num = p[offset];
+          const text = p[offset+1];
+          const isSelected = Number(selected) === Number(num);
+          return `<label class="option ${isSelected ? "selected" : ""}" data-index="${index}" data-num="${num}">
+            <input type="radio" name="pair${index}" value="${num}" ${isSelected ? "checked" : ""}>
+            <span class="num">#${num}</span>
+            <div>${escapeHtml(text)}</div>
+          </label>`;
+        }).join("")}
+      </div>`;
+    questionsEl.appendChild(q);
+  });
+  document.querySelectorAll(".option").forEach(option => {
+    option.addEventListener("click", () => {
+      answers[option.dataset.index] = Number(option.dataset.num);
+      renderAll(false);
+    });
+  });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function renderScorePreview(scores) {
+  scorePreviewEl.innerHTML = Object.keys(styleInfo).map(style => `
+    <div class="score-card">
+      <b>Style ${style}: ${styleInfo[style].name}</b>
+      <small>${styleInfo[style].subtitle}</small>
+      <div style="margin-top:8px;font-weight:900;font-size:20px;">${scores[style]}/20</div>
+    </div>
+  `).join("");
+}
+
+function updateProgress() {
+  const answered = Object.keys(answers).length;
+  const pct = Math.round((answered / pairs.length) * 100);
+  document.getElementById("answeredText").textContent = `${answered} of ${pairs.length} answered`;
+  document.getElementById("percentText").textContent = `${pct}%`;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("viewBtn").disabled = answered !== pairs.length;
+}
+
+function showResults() {
+  const answered = Object.keys(answers).length;
+  if (answered !== pairs.length) {
+    errorBox.classList.add("visible");
+    errorBox.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  errorBox.classList.remove("visible");
+  const scores = calculateScores();
+  const ranked = Object.keys(scores).map(style => ({style:Number(style), score:scores[style]})).sort((a,b) => b.score - a.score);
+  const topScore = ranked[0].score;
+  const primary = ranked.filter(item => item.score === topScore);
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+
+  summaryText.innerHTML = `Your four scores add to <strong>${total}</strong>. Your highest score is <strong>${topScore}</strong>, which indicates your primary communication style${primary.length > 1 ? "s are" : " is"} <strong>${primary.map(p => styleInfo[p.style].name).join(" + ")}</strong>.`;
+
+  resultsGridEl.innerHTML = ranked.map(item => {
+    const info = styleInfo[item.style];
+    const pct = (item.score / 20) * 100;
+    return `<div class="result-score">
+      <strong>Style ${item.style}: ${info.name}</strong>
+      <div>${item.score} / 20</div>
+      <div class="bar-bg"><div class="bar" style="width:${pct}%;background:${styleColors[item.style]}"></div></div>
+      <small>${info.subtitle}</small>
+    </div>`;
+  }).join("");
+
+  primaryDetailsEl.innerHTML = primary.map(item => {
+    const info = styleInfo[item.style];
+    return `<div class="style-detail">
+      <h3>Style ${item.style}: ${info.name}</h3>
+      <p><strong>${info.subtitle}</strong></p>
+      <div class="detail-grid">
+        <div class="detail-box"><h4>Characteristics</h4><p>${info.characteristics}</p></div>
+        <div class="detail-box"><h4>Typical Discussion Topics</h4><p>${info.discussion}</p></div>
+        <div class="detail-box"><h4>Priorities / Time Orientation</h4><p><strong>Priorities:</strong> ${info.priorities}<br><strong>Time:</strong> ${info.time}</p></div>
+        <div class="detail-box"><h4>Skills and Watch-Outs</h4><p><strong>Skills:</strong> ${info.skills}<br><strong>May come across as:</strong> ${info.watch}</p></div>
+        <div class="detail-box" style="grid-column:1/-1;"><h4>How to Communicate With This Style</h4><ul>${info.tips.map(t => `<li>${t}</li>`).join("")}</ul></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  resultsEl.classList.add("visible");
+  resultsEl.scrollIntoView({behavior:"smooth"});
+}
+
+function resetAll() {
+  if (!confirm("Reset all answers?")) return;
+  answers = {};
+  resultsEl.classList.remove("visible");
+  errorBox.classList.remove("visible");
+  renderAll(true);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderAll(includeQuestions=true) {
+  const scores = calculateScores();
+  if (includeQuestions) renderQuestions();
+  else renderQuestions();
+  renderScorePreview(scores);
+  updateProgress();
+}
+
+document.getElementById("viewBtn").addEventListener("click", showResults);
+document.getElementById("resetBtn").addEventListener("click", resetAll);
+document.getElementById("printBtn").addEventListener("click", () => {
+  if (Object.keys(answers).length === pairs.length) showResults();
+  window.print();
+});
+
+renderAll();
+</script>
+</body>
+</html>
